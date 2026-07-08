@@ -1,19 +1,33 @@
 @import "tailwindcss";
 
+/* Zodiachat-aligned design tokens (from zodiachat.ai CSS) */
 @theme {
-  --color-ivory: #F7F2EC;
-  --color-sage: #B8C3B1;
-  --color-lavender: #D8C9E8;
-  --color-blush: #E9CFCB;
-  --color-gold: #D6B57A;
-  --color-mauve: #A78AB5;
-  --color-taupe: #9A8B7E;
-  --color-eucalyptus: #8EAA91;
-  --color-rose-quartz: #F3DDD7;
-  --color-sandstone: #D8C7B6;
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-body: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
-  --font-script: var(--font-allura), "Allura", cursive;
+  --color-cream: #fbf7ec;
+  --color-cream-light: #f7efd9;
+  --color-peach: #f9ddc6;
+  --color-mint: #cdeedf;
+  --color-lavender: #d4c4f0;
+  --color-lavender-deep: #c6abef;
+  --color-lavender-muted: #7c5fb0;
+  --color-sky: #dceafb;
+  --color-ink: #211d3b;
+  --color-amber: #deb13c;
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-dm-serif), "DM Serif Display", ui-serif, Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+  --ink: 33 29 59;
+  --bg: #fbf7ec;
+  --amber: 222 177 60;
+  --lavender: #d4c4f0;
+  --primary: #c6abef;
+  --sky: #dceafb;
+  --peach: #f9ddc6;
+  --mint: #cdeedf;
+  --cream: #f7efd9;
+  --shadow-soft: 0 8px 30px -10px rgba(33, 29, 59, 0.18);
 }
 
 html {
@@ -21,125 +35,154 @@ html {
 }
 
 body {
-  background: var(--color-ivory);
-  color: var(--color-taupe);
-  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: rgb(var(--ink));
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-lavender);
-  color: #5a4a62;
+  background: var(--lavender);
+  color: var(--color-ink);
 }
 
-.font-display {
-  font-family: var(--font-display);
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
 }
 
-.font-script {
-  font-family: var(--font-script);
+/* Ambient background — matches zodiachat.ai */
+.ambient-bg {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60rem 60rem at 12% -5%, rgba(198, 171, 239, 0.35) 0%, transparent 60%),
+    radial-gradient(55rem 55rem at 90% 5%, rgba(173, 209, 247, 0.35) 0%, transparent 60%),
+    radial-gradient(50rem 50rem at 50% 105%, rgba(249, 221, 198, 0.3) 0%, transparent 60%);
 }
 
-.heading-brand {
-  font-family: var(--font-display);
-  color: var(--color-mauve);
+/* Zodiachat button */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.85rem 1.6rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  border: 1.5px solid rgb(var(--ink));
+  background: var(--primary);
+  color: rgb(var(--ink));
+  box-shadow: 3px 3px 0 0 rgb(var(--ink));
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-pill:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 rgb(var(--ink));
+}
+
+.btn-pill:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 0 rgb(var(--ink));
+}
+
+.btn-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-pill-secondary {
+  background: white;
+  border: 1.5px solid rgb(var(--ink) / 0.25);
+  box-shadow: 3px 3px 0 0 rgb(var(--ink) / 0.15);
+}
+
+.btn-pill-secondary:hover:not(:disabled) {
+  background: var(--cream);
+}
+
+/* Zodiachat card */
+.card-pop {
+  background: white;
+  border: 1.5px solid rgb(var(--ink));
+  border-radius: 1.5rem;
+  box-shadow: 4px 4px 0 0 rgb(var(--ink));
+}
+
+.card-soft {
+  background: white;
+  border: 1.5px solid rgb(var(--ink) / 0.12);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.card-soft:hover {
+  box-shadow: 0 12px 32px -10px rgba(110, 90, 170, 0.22);
+}
+
+/* Feature tint backgrounds */
+.tint-lavender { background: linear-gradient(180deg, #f1ebfb, #d9c8f3); }
+.tint-peach { background: var(--peach); }
+.tint-mint { background: var(--mint); }
+.tint-sky { background: var(--sky); }
+.tint-cream { background: var(--cream); }
+
+/* Form inputs */
+.input-zodiac {
+  border: 1.5px solid rgb(var(--ink) / 0.2);
+  background: white;
+  color: rgb(var(--ink));
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.input-zodiac:focus {
+  outline: none;
+  border-color: rgb(var(--ink) / 0.4);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.12);
+}
+
+.input-zodiac::placeholder {
+  color: rgb(var(--ink) / 0.4);
+}
+
+/* Animations */
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.animate-float {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, var(--color-mauve), var(--color-gold), var(--color-mauve));
+  background: linear-gradient(135deg, #7c5fb0, #deb13c, #7c5fb0);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.gold-line {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
-}
-
-.sanctuary-bg {
-  background-color: var(--color-ivory);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(184, 195, 177, 0.35) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(216, 201, 232, 0.3) 0%, transparent 50%),
-    radial-gradient(ellipse 50% 35% at 70% 90%, rgba(233, 207, 203, 0.35) 0%, transparent 50%),
-    radial-gradient(ellipse 40% 30% at 20% 80%, rgba(214, 181, 122, 0.12) 0%, transparent 45%);
-}
-
-.watercolor-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.45;
-  pointer-events: none;
-}
-
-.card-soft,
-.card-glow {
-  box-shadow:
-    0 4px 24px rgba(167, 138, 181, 0.08),
-    0 1px 3px rgba(184, 165, 150, 0.12);
-}
-
-.card-soft:hover,
-.card-glow:hover {
-  box-shadow:
-    0 8px 32px rgba(167, 138, 181, 0.14),
-    0 2px 8px rgba(184, 165, 150, 0.15);
-}
-
-.organic-arch {
-  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
-}
-
-.input-brand {
-  border: 1px solid color-mix(in srgb, var(--color-sandstone) 70%, transparent);
-  background: white;
-  color: var(--color-taupe);
-  border-radius: 0.75rem;
-}
-
-.input-brand:focus {
-  outline: none;
-  border-color: var(--color-mauve);
-  box-shadow: 0 0 0 3px rgba(167, 138, 181, 0.15);
-}
-
-.input-brand::placeholder {
-  color: color-mix(in srgb, var(--color-taupe) 50%, transparent);
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-@keyframes flip {
-  0% { transform: rotateY(0deg); }
-  100% { transform: rotateY(180deg); }
-}
-
-.tarot-flip {
-  animation: flip 0.6s ease-in-out forwards;
-}
-
-.tint-tarot { background: color-mix(in srgb, var(--color-lavender) 35%, white); }
-.tint-healing { background: color-mix(in srgb, var(--color-sage) 35%, white); }
-.tint-moonology { background: color-mix(in srgb, var(--color-mauve) 20%, white); }
-.tint-manifestation { background: color-mix(in srgb, var(--color-blush) 40%, white); }
-.tint-learn { background: color-mix(in srgb, var(--color-eucalyptus) 25%, white); }
-.tint-neutral { background: color-mix(in srgb, var(--color-rose-quartz) 50%, white); }
+.text-ink { color: rgb(var(--ink)); }
+.text-ink-muted { color: rgb(var(--ink) / 0.65); }
+.text-lavender-muted { color: #7c5fb0; }
+.bg-primary { background: var(--primary); }
 
 .divider-gold {
   display: flex;
   align-items: center;
   gap: 1rem;
-  color: var(--color-gold);
+  color: rgb(var(--amber));
 }
 
 .divider-gold::before,
@@ -147,5 +190,8 @@ body {
   content: "";
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  background: linear-gradient(90deg, transparent, rgb(var(--amber)), transparent);
 }
+
+/* Legacy aliases for gradual migration */
+.card-glow { box-shadow: var(--shadow-soft); }

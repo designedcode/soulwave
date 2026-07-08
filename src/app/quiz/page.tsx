@@ -51,18 +51,18 @@ export default function QuizPage() {
       <PageHeader title="Find Your Psychic" subtitle="Answer a few questions — takes about 60 seconds." backHref="/find-reader" />
 
       <div className="mb-6 h-1.5 rounded-full bg-white/10">
-        <div className="h-full rounded-full bg-eucalyptus transition-all" style={{ width: `${progress}%` }} />
+        <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${progress}%` }} />
       </div>
 
       <Card>
-        <p className="text-sm text-taupe/80 mb-2">Question {step + 1} of {STEPS.length}</p>
+        <p className="text-sm text-ink/65 mb-2">Question {step + 1} of {STEPS.length}</p>
         <h2 className="text-xl font-semibold mb-6">{current.question}</h2>
         <div className="space-y-3">
           {current.options.map((opt) => (
             <button
               key={opt}
               onClick={() => select(opt)}
-              className="w-full rounded-xl border border-sandstone/50 px-4 py-3 text-left text-sm transition hover:border-mauve/40 hover:bg-lavender/15"
+              className="w-full rounded-xl border border-ink/15 px-4 py-3 text-left text-sm transition hover:border-ink/40 hover:bg-ink/5"
             >
               {opt}
             </button>

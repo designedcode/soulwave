@@ -68,10 +68,10 @@ export function AstrologyReading({ initialFocus = "personality", hubMode = false
             <Link
               key={opt.id}
               href={`/astrology/${opt.slug}`}
-              className="rounded-xl border border-sandstone/50 bg-white p-4 text-left transition hover:border-mauve/40 card-glow"
+              className="rounded-xl border border-ink/15 bg-white p-4 text-left transition hover:border-ink/40 card-glow"
             >
               <p className="text-sm font-semibold">{opt.label}</p>
-              <p className="mt-1 text-xs text-taupe/80">{opt.desc}</p>
+              <p className="mt-1 text-xs text-ink/65">{opt.desc}</p>
             </Link>
           ))}
         </div>
@@ -83,8 +83,8 @@ export function AstrologyReading({ initialFocus = "personality", hubMode = false
               href={`/astrology/${opt.slug}`}
               className={`rounded-full px-4 py-2 text-sm transition ${
                 focus === opt.id
-                  ? "bg-eucalyptus text-white"
-                  : "border border-sandstone/50 text-taupe/90 hover:border-mauve/30"
+                  ? "bg-primary text-white"
+                  : "border border-ink/15 text-ink/70 hover:border-ink/30"
               }`}
             >
               {opt.label}
@@ -97,24 +97,24 @@ export function AstrologyReading({ initialFocus = "personality", hubMode = false
         <>
           <Card>
             <div className="mb-4">
-              <label className="mb-2 block text-sm font-medium text-taupe">First name (optional)</label>
+              <label className="mb-2 block text-sm font-medium text-ink-muted">First name (optional)</label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your first name"
-                className="w-full rounded-xl border border-sandstone/50 bg-rose-quartz/40 px-4 py-3 text-sm text-taupe placeholder:text-taupe/60 focus:border-mauve focus:outline-none"
+                className="w-full rounded-xl border border-ink/15 bg-cream/40 px-4 py-3 text-sm text-ink-muted placeholder:text-ink-muted/60 focus:border-ink focus:outline-none"
               />
             </div>
             <BirthDatePicker month={month} day={day} year={year} onMonthChange={setMonth} onDayChange={setDay} onYearChange={setYear} />
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-2 block text-sm font-medium text-taupe">Birth time (optional)</label>
-                <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="w-full rounded-xl border border-sandstone/50 bg-rose-quartz/40 px-4 py-3 text-sm text-taupe focus:border-mauve focus:outline-none" />
+                <label className="mb-2 block text-sm font-medium text-ink-muted">Birth time (optional)</label>
+                <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="w-full rounded-xl border border-ink/15 bg-cream/40 px-4 py-3 text-sm text-ink-muted focus:border-ink focus:outline-none" />
               </div>
               <div>
-                <label className="mb-2 block text-sm font-medium text-taupe">Birth place (optional)</label>
-                <input type="text" value={place} onChange={(e) => setPlace(e.target.value)} placeholder="City, Country" className="w-full rounded-xl border border-sandstone/50 bg-rose-quartz/40 px-4 py-3 text-sm text-taupe placeholder:text-taupe/60 focus:border-mauve focus:outline-none" />
+                <label className="mb-2 block text-sm font-medium text-ink-muted">Birth place (optional)</label>
+                <input type="text" value={place} onChange={(e) => setPlace(e.target.value)} placeholder="City, Country" className="w-full rounded-xl border border-ink/15 bg-cream/40 px-4 py-3 text-sm text-ink-muted placeholder:text-ink-muted/60 focus:border-ink focus:outline-none" />
               </div>
             </div>
             <div className="mt-6">
@@ -127,7 +127,7 @@ export function AstrologyReading({ initialFocus = "personality", hubMode = false
           {reading && !loading && (
             <Card className="mt-8">
               <h3 className="text-lg font-semibold mb-4">{FOCUS_OPTIONS.find((o) => o.id === focus)?.label}</h3>
-              <p className="text-taupe leading-relaxed">{reading}</p>
+              <p className="text-ink-muted leading-relaxed">{reading}</p>
             </Card>
           )}
         </>

@@ -3,25 +3,22 @@ import { ReactNode } from "react";
 interface CardProps {
   children: ReactNode;
   className?: string;
-  glow?: boolean;
-  tint?: "tarot" | "healing" | "moonology" | "manifestation" | "learn" | "neutral" | "none";
+  pop?: boolean;
+  tint?: "lavender" | "peach" | "mint" | "sky" | "cream" | "none";
 }
 
 const tints = {
-  tarot: "tint-tarot",
-  healing: "tint-healing",
-  moonology: "tint-moonology",
-  manifestation: "tint-manifestation",
-  learn: "tint-learn",
-  neutral: "tint-neutral",
+  lavender: "tint-lavender",
+  peach: "tint-peach",
+  mint: "tint-mint",
+  sky: "tint-sky",
+  cream: "tint-cream",
   none: "bg-white",
 };
 
-export function Card({ children, className = "", glow = true, tint = "none" }: CardProps) {
+export function Card({ children, className = "", pop = false, tint = "none" }: CardProps) {
   return (
-    <div
-      className={`rounded-2xl border border-sandstone/40 p-6 sm:p-8 ${tints[tint]} ${glow ? "card-soft" : ""} ${className}`}
-    >
+    <div className={`p-6 sm:p-8 ${pop ? "card-pop" : "card-soft"} ${tints[tint]} ${className}`}>
       {children}
     </div>
   );

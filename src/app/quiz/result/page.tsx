@@ -33,19 +33,19 @@ export default function QuizResultPage() {
         {matched.map((psychic, i) => (
           <Card key={psychic.id} className="relative flex flex-col gap-4 sm:flex-row sm:items-center">
             {i === 0 && (
-              <span className="mb-2 inline-block w-fit rounded-full bg-eucalyptus px-2 py-0.5 text-xs sm:absolute sm:-top-2 sm:left-4 sm:mb-0">Best match</span>
+              <span className="mb-2 inline-block w-fit rounded-full bg-primary px-2 py-0.5 text-xs sm:absolute sm:-top-2 sm:left-4 sm:mb-0">Best match</span>
             )}
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-lavender/40 text-3xl">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary/40 text-3xl">
               {psychic.avatar}
             </div>
             <div className="flex-1">
               <h4 className="font-semibold">{psychic.name}</h4>
               <div className="mt-1 flex items-center gap-1 text-sm">
-                <Star className="h-4 w-4 fill-gold text-gold" />
+                <Star className="h-4 w-4 fill-amber text-amber" />
                 <span>{psychic.rating}</span>
-                <span className="text-taupe/70">· {psychic.specialty}</span>
+                <span className="text-ink/55">· {psychic.specialty}</span>
               </div>
-              <p className="mt-2 text-sm text-taupe/90">{psychic.description}</p>
+              <p className="mt-2 text-sm text-ink/70">{psychic.description}</p>
             </div>
             <Button className="shrink-0 w-full sm:w-auto">Connect now</Button>
           </Card>

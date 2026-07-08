@@ -36,10 +36,10 @@ export default function PersonalDayNumberPage() {
 
       {personalDay && info && (
         <Card className="mt-8 text-center">
-          <p className="text-sm text-mauve font-medium">Your Personal Day Number</p>
+          <p className="text-sm text-lavender-muted font-medium">Your Personal Day Number</p>
           <p className="mt-2 text-6xl font-bold gradient-text">{personalDay}</p>
-          <p className="mt-2 text-xl font-semibold font-display">{info.title}</p>
-          <p className="mt-4 text-taupe leading-relaxed max-w-md mx-auto">{info.description}</p>
+          <p className="mt-2 text-xl font-semibold font-serif">{info.title}</p>
+          <p className="mt-4 text-ink-muted leading-relaxed max-w-md mx-auto">{info.description}</p>
         </Card>
       )}
     </div>

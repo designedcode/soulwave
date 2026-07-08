@@ -28,13 +28,13 @@ export default function FullMysticReadingPage() {
 
       <Card>
         <div className="mb-4">
-          <label className="mb-2 block text-sm font-medium text-taupe">Your name</label>
+          <label className="mb-2 block text-sm font-medium text-ink-muted">Your name</label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
-            className="w-full rounded-xl border border-sandstone/50 bg-rose-quartz/40 px-4 py-3 text-sm text-taupe placeholder:text-taupe/60 focus:border-mauve focus:outline-none"
+            className="w-full rounded-xl border border-ink/15 bg-cream/40 px-4 py-3 text-sm text-ink-muted placeholder:text-ink-muted/60 focus:border-ink focus:outline-none"
           />
         </div>
         <BirthDatePicker month={month} day={day} year={year} onMonthChange={setMonth} onDayChange={setDay} onYearChange={setYear} />
@@ -53,12 +53,12 @@ export default function FullMysticReadingPage() {
             { title: "Soul Purpose", text: reading.purpose },
           ].map((section) => (
             <Card key={section.title}>
-              <h3 className="text-sm font-semibold text-mauve mb-3">{section.title}</h3>
-              <p className="text-taupe leading-relaxed">{section.text}</p>
+              <h3 className="text-sm font-semibold text-lavender-muted mb-3">{section.title}</h3>
+              <p className="text-ink-muted leading-relaxed">{section.text}</p>
             </Card>
           ))}
-          <Card className="text-center bg-lavender/30 border-mauve/30">
-            <p className="font-display text-lg italic text-mauve">{reading.affirmation}</p>
+          <Card className="text-center bg-primary/30 border-ink/30">
+            <p className="font-serif text-lg italic text-lavender-muted">{reading.affirmation}</p>
           </Card>
         </div>
       )}

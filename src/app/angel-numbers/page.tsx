@@ -39,13 +39,13 @@ export default function AngelNumbersPage() {
         subtitle="Look up your angel number and discover the message behind the numbers you keep noticing."
       />
 
-      <div className="mb-6 flex rounded-xl border border-sandstone/50 p-1">
+      <div className="mb-6 flex rounded-xl border border-ink/15 p-1">
         {(["number", "birth"] as const).map((m) => (
           <button
             key={m}
             onClick={() => setMode(m)}
             className={`flex-1 rounded-lg py-2 text-sm transition ${
-              mode === m ? "bg-eucalyptus text-white" : "text-taupe/90 hover:text-taupe"
+              mode === m ? "bg-primary text-white" : "text-ink/70 hover:text-ink-muted"
             }`}
           >
             {m === "number" ? "A number I keep seeing" : "My birth date"}
@@ -56,20 +56,20 @@ export default function AngelNumbersPage() {
       <Card>
         {mode === "number" ? (
           <>
-            <label className="mb-2 block text-sm font-medium text-taupe">Enter your angel number</label>
+            <label className="mb-2 block text-sm font-medium text-ink-muted">Enter your angel number</label>
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="111, 222, 444, 1111..."
-              className="w-full rounded-xl border border-sandstone/50 bg-rose-quartz/40 px-4 py-3 text-sm text-taupe placeholder:text-taupe/60 focus:border-mauve focus:outline-none"
+              className="w-full rounded-xl border border-ink/15 bg-cream/40 px-4 py-3 text-sm text-ink-muted placeholder:text-ink-muted/60 focus:border-ink focus:outline-none"
             />
             <div className="mt-4 flex flex-wrap gap-2">
               {["000", "111", "222", "333", "444", "555", "666", "777"].map((n) => (
                 <button
                   key={n}
                   onClick={() => setInput(n)}
-                  className="rounded-full border border-sandstone/50 px-3 py-1 text-xs hover:border-mauve/40"
+                  className="rounded-full border border-ink/15 px-3 py-1 text-xs hover:border-ink/40"
                 >
                   {n}
                 </button>
@@ -87,11 +87,11 @@ export default function AngelNumbersPage() {
       {result && (
         <Card className="mt-8 text-center">
           <p className="text-5xl font-bold gradient-text">{result.number}</p>
-          <h3 className="mt-4 text-xl font-semibold font-display">{result.title}</h3>
-          <p className="mt-4 text-taupe leading-relaxed">{result.meaning}</p>
-          <div className="mt-6 rounded-xl bg-lavender/30 p-4">
-            <p className="text-sm font-medium text-mauve">Guidance</p>
-            <p className="mt-2 text-sm text-taupe/90">{result.guidance}</p>
+          <h3 className="mt-4 text-xl font-semibold font-serif">{result.title}</h3>
+          <p className="mt-4 text-ink-muted leading-relaxed">{result.meaning}</p>
+          <div className="mt-6 rounded-xl bg-primary/30 p-4">
+            <p className="text-sm font-medium text-lavender-muted">Guidance</p>
+            <p className="mt-2 text-sm text-ink/70">{result.guidance}</p>
           </div>
         </Card>
       )}

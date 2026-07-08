@@ -54,13 +54,13 @@ export default function Magic8BallPage() {
       />
 
       <Card>
-        <label className="mb-2 block text-sm font-medium text-taupe">Your question</label>
+        <label className="mb-2 block text-sm font-medium text-ink-muted">Your question</label>
         <input
           type="text"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="Will I get the job?"
-          className="w-full rounded-xl border border-sandstone/50 bg-rose-quartz/40 px-4 py-3 text-sm text-taupe placeholder:text-taupe/60 focus:border-mauve focus:outline-none"
+          className="w-full rounded-xl border border-ink/15 bg-cream/40 px-4 py-3 text-sm text-ink-muted placeholder:text-ink-muted/60 focus:border-ink focus:outline-none"
         />
         <div className="mt-6 text-center">
           <Button onClick={handleShake} disabled={!question.trim() || shaking}>
@@ -101,7 +101,7 @@ export default function Magic8BallPage() {
       {explanation && (
         <Card className="mt-8">
           <h3 className="text-lg font-semibold mb-3">The spirits say…</h3>
-          <p className="text-taupe leading-relaxed">{explanation}</p>
+          <p className="text-ink-muted leading-relaxed">{explanation}</p>
         </Card>
       )}
     </div>

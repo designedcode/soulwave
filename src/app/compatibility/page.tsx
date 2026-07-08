@@ -29,7 +29,7 @@ export default function CompatibilityPage() {
 
       <div className="grid gap-6 sm:grid-cols-2">
         <Card>
-          <h3 className="text-sm font-semibold text-mauve mb-4">You</h3>
+          <h3 className="text-sm font-semibold text-lavender-muted mb-4">You</h3>
           <BirthDatePicker month={m1} day={d1} year={y1} onMonthChange={setM1} onDayChange={setD1} onYearChange={setY1} label="" />
         </Card>
         <Card>
@@ -57,15 +57,15 @@ export default function CompatibilityPage() {
               />
             </div>
             <p className="mt-3 text-3xl font-bold gradient-text">{result.score}%</p>
-            <p className="mt-1 text-sm text-taupe/80">Compatibility Score</p>
+            <p className="mt-1 text-sm text-ink/65">Compatibility Score</p>
           </Card>
 
           <Card>
-            <p className="text-taupe leading-relaxed mb-6">{result.overview}</p>
+            <p className="text-ink-muted leading-relaxed mb-6">{result.overview}</p>
             <div className="space-y-4 text-sm">
-              <div><strong className="text-pink-400">Love:</strong> <span className="text-taupe/90">{result.love}</span></div>
-              <div><strong className="text-mauve">Communication:</strong> <span className="text-taupe/90">{result.communication}</span></div>
-              <div><strong className="text-amber-400">Long-term:</strong> <span className="text-taupe/90">{result.longTerm}</span></div>
+              <div><strong className="text-pink-400">Love:</strong> <span className="text-ink/70">{result.love}</span></div>
+              <div><strong className="text-lavender-muted">Communication:</strong> <span className="text-ink/70">{result.communication}</span></div>
+              <div><strong className="text-amber-400">Long-term:</strong> <span className="text-ink/70">{result.longTerm}</span></div>
             </div>
           </Card>
         </div>

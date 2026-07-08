@@ -18,8 +18,8 @@ export default function DailyNumberPage() {
 
       <Card className="text-center">
         <p className="text-8xl font-bold gradient-text sm:text-9xl">{lucky.number}</p>
-        <p className="mt-6 text-taupe leading-relaxed max-w-md mx-auto">{lucky.energy}</p>
-        <p className="mt-6 text-sm text-taupe/70">
+        <p className="mt-6 text-ink-muted leading-relaxed max-w-md mx-auto">{lucky.energy}</p>
+        <p className="mt-6 text-sm text-ink/55">
           Notice this number appearing throughout your day — it may be a sign from the universe.
         </p>
         <Link href="/personal-day-number" className="mt-8 inline-block">

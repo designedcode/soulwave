@@ -1,101 +1,106 @@
 import Link from "next/link";
+import Image from "next/image";
 import { FEATURES, FAQ_ITEMS } from "@/lib/data/site";
 import { ZODIAC_SIGNS } from "@/lib/data/zodiac";
 import { FAQ } from "@/components/FAQ";
 import { Button } from "@/components/Button";
-import { Logo, WatercolorBlob, GoldDivider, MoonLine } from "@/components/BrandDecor";
-
-const PILLARS = [
-  { icon: "🧠", label: "Psychology", tint: "tint-learn" },
-  { icon: "🌿", label: "Healing", tint: "tint-healing" },
-  { icon: "🌙", label: "Spirituality", tint: "tint-tarot" },
-  { icon: "✨", label: "Feminine Energy", tint: "tint-manifestation" },
-  { icon: "🤍", label: "Luxury Wellness", tint: "tint-neutral" },
-];
 
 const tintClass: Record<string, string> = {
-  tarot: "tint-tarot",
-  healing: "tint-healing",
-  moonology: "tint-moonology",
-  manifestation: "tint-manifestation",
-  learn: "tint-learn",
-  neutral: "tint-neutral",
+  lavender: "tint-lavender",
+  peach: "tint-peach",
+  mint: "tint-mint",
+  sky: "tint-sky",
+  cream: "tint-cream",
 };
 
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden px-4 py-16 sm:py-24 lg:py-32">
-        <WatercolorBlob color="lavender" className="left-[-5%] top-10 h-64 w-64" />
-        <WatercolorBlob color="sage" className="right-[-5%] top-20 h-56 w-56" />
-        <WatercolorBlob color="blush" className="bottom-0 left-1/3 h-48 w-48" />
+      {/* Hero — zodiachat-style with crescent moon */}
+      <section className="relative overflow-hidden px-4 pb-16 pt-12 sm:pb-24 sm:pt-20">
+        <Image
+          src="/assets/zodiachat/Cloud.svg"
+          alt=""
+          width={120}
+          height={80}
+          className="pointer-events-none absolute left-[5%] top-16 w-24 opacity-80 animate-float sm:w-32"
+          aria-hidden
+        />
+        <Image
+          src="/assets/zodiachat/sun.webp"
+          alt=""
+          width={64}
+          height={64}
+          className="pointer-events-none absolute right-[8%] top-20 w-12 animate-twinkle sm:w-16"
+          aria-hidden
+        />
 
         <div className="relative mx-auto max-w-4xl text-center">
-          <Logo className="mx-auto mb-6 h-16 w-16 animate-float sm:h-20 sm:w-20" />
-          <p className="font-script text-2xl text-gold sm:text-3xl">Healing the mind. Elevating the soul.</p>
-          <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-mauve sm:text-5xl lg:text-6xl">
-            Tarot, Astrology &{" "}
-            <span className="gradient-text">Spiritual Guidance</span>
+          <div className="mx-auto mb-8 w-40 sm:w-52 animate-float">
+            <Image
+              src="/assets/zodiachat/crescent.webp"
+              alt="A friendly crescent moon surrounded by stars"
+              width={208}
+              height={208}
+              className="mx-auto drop-shadow-[0_16px_28px_rgba(110,90,170,0.22)]"
+              priority
+            />
+          </div>
+          <h1 className="font-serif text-4xl font-normal leading-[1.08] text-ink sm:text-5xl lg:text-6xl">
+            Free Tarot, Horoscope &{" "}
+            <span className="text-lavender-muted">Psychic Readings</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-base text-taupe/90 leading-relaxed sm:text-lg">
-            Welcome to Soul Wave India — a high-end wellness sanctuary where therapy, intuition, tarot,
-            and healing coexist beautifully. No sign-up, no pressure — just gentle, personalized guidance.
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ink/70 sm:text-lg">
+            Welcome to Soul Wave, your free corner for <strong>tarot readings</strong>,{" "}
+            <strong>daily horoscopes</strong> and <strong>free psychic readings</strong>.
+            Ask a question and pull a tarot card, explore your astrology reading, decode a dream,
+            discover your life path number, or get matched with the psychic advisor who&apos;s right for you.
+            No sign-up, no pressure — just instant, personalized guidance.
           </p>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link href="/tarot">
-              <Button className="w-full sm:w-auto">Begin your tarot reading</Button>
+              <Button className="w-full sm:w-auto">Free tarot reading</Button>
             </Link>
             <a href="#features">
-              <Button variant="secondary" className="w-full sm:w-auto">Explore the sanctuary</Button>
+              <Button variant="secondary" className="w-full sm:w-auto">Explore everything</Button>
             </a>
           </div>
-          <MoonLine className="mx-auto mt-12 w-48 opacity-60" />
         </div>
       </section>
-
-      {/* Brand pillars */}
-      <section className="px-4 pb-8">
-        <div className="mx-auto flex max-w-4xl flex-wrap justify-center gap-3">
-          {PILLARS.map((p) => (
-            <span
-              key={p.label}
-              className={`rounded-full border border-sandstone/40 px-4 py-2 text-xs text-taupe sm:text-sm ${p.tint}`}
-            >
-              {p.icon} {p.label}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      <GoldDivider />
 
       {/* Features Grid */}
       <section id="features" className="px-4 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 text-center">
-            <p className="text-sm font-medium tracking-widest text-gold uppercase">The sanctuary</p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-mauve sm:text-4xl">
+            <p className="text-sm font-medium tracking-widest text-lavender-muted uppercase">What&apos;s inside</p>
+            <h2 className="mt-2 font-serif text-3xl text-ink sm:text-4xl">
               A Little of Everything Mystical
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-taupe/90">
-              Every kind of guidance, in one calm space. Pull a card, check today&apos;s horoscope, run your numbers,
-              decode a dream, or find your healer.
+            <p className="mx-auto mt-4 max-w-2xl text-ink/70">
+              Every kind of guidance, in one calm space. Pull a card for a <strong>free tarot reading</strong>,
+              check today&apos;s horoscope, run your numbers, decode a dream, test your compatibility,
+              or get matched with a psychic.
             </p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {FEATURES.map((feature) => (
               <Link
                 key={feature.title}
                 href={feature.href}
-                className={`group rounded-2xl border border-sandstone/50 p-6 transition hover:border-mauve/40 card-soft ${tintClass[feature.tint]}`}
+                className={`group card-pop flex flex-col items-center p-6 transition hover:-translate-y-1 ${tintClass[feature.tint]}`}
               >
-                <span className="text-3xl">{feature.sticker}</span>
-                <h3 className="mt-4 font-display text-lg font-semibold text-mauve group-hover:text-mauve/80 transition">
-                  {feature.title}
-                </h3>
-                <p className="mt-2 text-sm text-taupe/80">{feature.description}</p>
-                <span className="mt-4 inline-block text-sm text-gold group-hover:text-mauve transition">Try it →</span>
+                <Image
+                  src={feature.sticker}
+                  alt={`${feature.title} sticker`}
+                  width={88}
+                  height={88}
+                  className="h-20 w-20 object-contain transition group-hover:scale-105"
+                />
+                <h3 className="mt-4 text-center font-serif text-lg text-ink">{feature.title}</h3>
+                <p className="mt-2 text-center text-sm text-ink/70">{feature.description}</p>
+                <span className="mt-4 text-sm font-medium text-lavender-muted group-hover:underline">
+                  Try it →
+                </span>
               </Link>
             ))}
           </div>
@@ -104,16 +109,16 @@ export default function HomePage() {
 
       {/* Daily Horoscope CTA */}
       <section className="px-4 py-16">
-        <div className="mx-auto max-w-4xl rounded-3xl border border-sandstone/50 bg-white p-8 text-center card-soft sm:p-12 tint-moonology">
-          <span className="text-4xl">☀️</span>
-          <h2 className="mt-4 font-display text-2xl font-semibold text-mauve sm:text-3xl">
-            Today&apos;s Daily Horoscope
+        <div className="mx-auto max-w-4xl card-pop tint-lavender p-8 text-center sm:p-12">
+          <h2 className="font-serif text-2xl text-ink sm:text-3xl">
+            Today&apos;s Free Daily Horoscope
           </h2>
-          <p className="mt-4 text-taupe/90">
-            Choose your sign for today&apos;s love, career and mood forecast — refreshed every morning.
+          <p className="mt-4 text-ink/70">
+            Choose your sign for today&apos;s love, career and mood forecast — a fresh,{" "}
+            <strong>free daily horoscope</strong> every morning.
           </p>
           <Link href="/horoscope" className="mt-8 inline-block">
-            <Button>Read your horoscope</Button>
+            <Button>Read your daily horoscope</Button>
           </Link>
         </div>
       </section>
@@ -122,11 +127,11 @@ export default function HomePage() {
       <section className="px-4 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 text-center">
-            <h2 className="font-display text-3xl font-semibold text-mauve sm:text-4xl">
+            <h2 className="font-serif text-3xl text-ink sm:text-4xl">
               Explore the 12 Zodiac Signs
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-taupe/90">
-              From fiery Aries to dreamy Pisces — each sign carries its own story.
+            <p className="mx-auto mt-4 max-w-2xl text-ink/70">
+              From fiery Aries to dreamy Pisces, every <strong>zodiac sign</strong> carries its own story.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
@@ -134,11 +139,11 @@ export default function HomePage() {
               <Link
                 key={sign.id}
                 href={`/horoscope/${sign.id}`}
-                className="group rounded-xl border border-sandstone/50 bg-white p-4 text-center transition hover:border-mauve/40 hover:bg-lavender/20 card-soft"
+                className="card-soft group p-4 text-center transition hover:-translate-y-0.5"
               >
                 <span className="text-3xl">{sign.symbol}</span>
-                <p className="mt-2 text-sm font-semibold text-mauve group-hover:text-mauve/80 transition">{sign.name}</p>
-                <p className="mt-1 text-xs text-taupe/70">{sign.dates}</p>
+                <p className="mt-2 text-sm font-semibold text-ink">{sign.name}</p>
+                <p className="mt-1 text-xs text-ink/55">{sign.dates}</p>
               </Link>
             ))}
           </div>
@@ -146,25 +151,43 @@ export default function HomePage() {
       </section>
 
       {/* How it works */}
-      <section className="relative px-4 py-16">
-        <WatercolorBlob color="gold" className="right-10 top-0 h-32 w-32 opacity-30" />
-        <div className="relative mx-auto max-w-4xl">
-          <h2 className="text-center font-display text-3xl font-semibold text-mauve mb-12">
+      <section className="px-4 py-16">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="text-center font-serif text-3xl text-ink mb-12">
             How Your Reading Works
           </h2>
-          <div className="grid gap-8 sm:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-3">
             {[
-              { step: "1", title: "Ask", desc: "Bring a question, or just an open mind.", icon: "🪷" },
-              { step: "2", title: "Share", desc: "Pull your cards, enter birth details, or describe your dream.", icon: "🌿" },
-              { step: "3", title: "Receive", desc: "Gentle, personalized guidance in seconds.", icon: "✨" },
+              { step: "1", title: "Ask", desc: "Bring a question, or just an open mind." },
+              { step: "2", title: "Draw or share", desc: "Pull your cards, enter your birth details, or describe your dream." },
+              { step: "3", title: "Get gentle guidance", desc: "A clear, personalized reading in seconds." },
             ].map((item) => (
-              <div key={item.step} className="rounded-2xl border border-sandstone/50 bg-white p-6 text-center card-soft">
-                <span className="text-2xl">{item.icon}</span>
-                <div className="mx-auto mt-4 flex h-10 w-10 items-center justify-center rounded-full bg-lavender/40 text-sm font-bold text-mauve">
+              <div key={item.step} className="card-pop p-6 text-center tint-cream">
+                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-primary text-sm font-bold">
                   {item.step}
                 </div>
-                <h3 className="mt-4 font-display text-lg font-semibold text-mauve">{item.title}</h3>
-                <p className="mt-2 text-sm text-taupe/80">{item.desc}</p>
+                <h3 className="mt-4 font-serif text-lg text-ink">{item.title}</h3>
+                <p className="mt-2 text-sm text-ink/70">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Soul Wave */}
+      <section className="px-4 py-16">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="font-serif text-3xl text-ink">
+            Why Soul Wave: Guided, Always Gentle
+          </h2>
+          <p className="mt-4 text-ink/70">
+            Soul Wave blends timeless mystical traditions with thoughtful guidance to give you readings
+            that feel personal, calm and judgment-free.
+          </p>
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {["Personal to you", "Calm & judgment-free", "Beautifully designed", "Always free to start"].map((label) => (
+              <div key={label} className="card-soft p-4 text-sm font-medium text-ink/80">
+                {label}
               </div>
             ))}
           </div>
@@ -174,16 +197,17 @@ export default function HomePage() {
       {/* Promo cards */}
       <section className="px-4 py-16">
         <div className="mx-auto grid max-w-7xl gap-6 sm:grid-cols-2">
-          <div className="rounded-2xl border border-sandstone/50 p-8 card-soft tint-healing">
-            <h3 className="font-display text-xl font-semibold text-mauve">What Does Your Dream Mean?</h3>
-            <p className="mt-3 text-sm text-taupe/90">Describe last night&apos;s dream and receive a free interpretation.</p>
+          <div className="card-pop tint-mint p-8">
+            <h3 className="font-serif text-xl text-ink">What Does Your Dream Mean?</h3>
+            <p className="mt-3 text-sm text-ink/70">Describe last night&apos;s dream and get a free interpretation.</p>
             <Link href="/dreams" className="mt-6 inline-block">
               <Button variant="secondary">Dream Interpretation</Button>
             </Link>
           </div>
-          <div className="rounded-2xl border border-sandstone/50 p-8 card-soft tint-tarot">
-            <h3 className="font-display text-xl font-semibold text-mauve">Keep Seeing 111 or 444?</h3>
-            <p className="mt-3 text-sm text-taupe/90">Discover the message behind the numbers you keep noticing.</p>
+          <div className="card-pop tint-lavender p-8">
+            <h3 className="font-serif text-xl text-ink">Keep Seeing 111 or 444?</h3>
+            <p className="mt-3 text-sm text-ink/70">Look up your angel number and discover the message behind the numbers.</p>
+            <div className="mt-4 flex gap-3 text-2xl font-serif text-lavender-muted">111 444 222</div>
             <Link href="/angel-numbers" className="mt-6 inline-block">
               <Button variant="secondary">Angel Number Meanings</Button>
             </Link>
@@ -194,42 +218,39 @@ export default function HomePage() {
       {/* FAQ */}
       <section className="px-4 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-center font-display text-3xl font-semibold text-mauve mb-10">
+          <h2 className="text-center font-serif text-3xl text-ink mb-10">
             Frequently Asked Questions
           </h2>
           <FAQ items={FAQ_ITEMS} />
         </div>
       </section>
 
-      {/* Healer CTA */}
+      {/* Psychic CTA */}
       <section className="px-4 py-16">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="font-script text-2xl text-gold">Ready to go deeper?</p>
-          <h2 className="mt-2 font-display text-3xl font-semibold text-mauve">
-            Connect with a Healer
-          </h2>
-          <p className="mt-4 text-taupe/90">
-            When you&apos;re ready to go beyond the cards, we&apos;ll match you with a trusted guide.
+          <h2 className="font-serif text-3xl text-ink">Ready to Talk to a Psychic?</h2>
+          <p className="mt-4 text-ink/70">
+            When you&apos;re ready to go beyond the cards, we&apos;ll match you with a trusted psychic advisor.
           </p>
           <Link href="/find-reader" className="mt-8 inline-block">
-            <Button>Find your match</Button>
+            <Button>Find your psychic match</Button>
           </Link>
         </div>
       </section>
 
       {/* App coming soon */}
       <section className="px-4 py-16 pb-24">
-        <div className="mx-auto max-w-2xl rounded-3xl border border-gold/30 bg-gradient-to-br from-rose-quartz/60 via-ivory to-lavender/30 p-8 text-center card-soft sm:p-12">
-          <p className="text-sm font-medium tracking-widest text-gold uppercase">Coming Soon</p>
-          <h2 className="mt-2 font-display text-2xl font-semibold text-mauve sm:text-3xl">
-            The Soul Wave India app
+        <div className="mx-auto max-w-2xl card-pop tint-peach p-8 text-center sm:p-12">
+          <p className="text-sm font-medium tracking-widest text-lavender-muted uppercase">Coming Soon</p>
+          <h2 className="mt-2 font-serif text-2xl text-ink sm:text-3xl">
+            The Soul Wave app is coming soon
           </h2>
-          <p className="mt-4 text-taupe/90">
-            Your daily horoscope, tarot pulls, and a healer in your pocket. Carry the cosmos wherever you go.
+          <p className="mt-4 text-ink/70">
+            Your daily horoscope, tarot pulls, and a psychic in your pocket. Carry the cosmos with you wherever you go.
           </p>
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <Button variant="gold" disabled>App Store</Button>
-            <Button variant="gold" disabled>Google Play</Button>
+            <Button variant="secondary" disabled>App Store</Button>
+            <Button variant="secondary" disabled>Google Play</Button>
           </div>
         </div>
       </section>

@@ -61,7 +61,7 @@ export function WatercolorBlob({ color, className = "" }: WatercolorBlobProps) {
 
 export function OrganicArch({ children, className = "" }: { children?: ReactNode; className?: string }) {
   return (
-    <div className={`organic-arch bg-rose-quartz/40 border border-sandstone/30 ${className}`}>
+    <div className={`organic-arch bg-cream/40 border border-ink/10 ${className}`}>
       {children}
     </div>
   );
@@ -69,7 +69,7 @@ export function OrganicArch({ children, className = "" }: { children?: ReactNode
 
 export function GoldDivider({ children }: { children?: ReactNode }) {
   return (
-    <div className="divider-gold my-8 text-xs tracking-widest uppercase text-gold/80">
+    <div className="divider-gold my-8 text-xs tracking-widest uppercase text-amber/80">
       {children ?? "✦"}
     </div>
   );

@@ -32,14 +32,14 @@ export default function DreamsPage() {
       />
 
       <Card>
-        <label className="mb-2 block text-sm font-medium text-taupe">Your dream</label>
-        <p className="mb-3 text-xs text-taupe/70">The more detail you share (people, places, feelings), the richer the reading.</p>
+        <label className="mb-2 block text-sm font-medium text-ink-muted">Your dream</label>
+        <p className="mb-3 text-xs text-ink/55">The more detail you share (people, places, feelings), the richer the reading.</p>
         <textarea
           value={dream}
           onChange={(e) => setDream(e.target.value)}
           placeholder="I was walking through a forest when I saw a river..."
           rows={6}
-          className="w-full rounded-xl border border-sandstone/50 bg-rose-quartz/40 px-4 py-3 text-sm text-taupe placeholder:text-taupe/60 focus:border-mauve focus:outline-none focus:ring-1 focus:ring-mauve/30"
+          className="w-full rounded-xl border border-ink/15 bg-cream/40 px-4 py-3 text-sm text-ink-muted placeholder:text-ink-muted/60 focus:border-ink focus:outline-none focus:ring-1 focus:ring-mauve/30"
         />
         <div className="mt-6">
           <Button onClick={handleInterpret} disabled={!dream.trim() || loading}>Interpret my dream</Button>
@@ -53,13 +53,13 @@ export default function DreamsPage() {
         <div className="mt-8 space-y-6">
           <Card>
             <h3 className="text-lg font-semibold mb-4">Your Dream Reading</h3>
-            <p className="text-taupe leading-relaxed">{result.summary}</p>
+            <p className="text-ink-muted leading-relaxed">{result.summary}</p>
           </Card>
           <div className="grid gap-4 sm:grid-cols-2">
             {result.symbols.map((s) => (
               <Card key={s.word}>
-                <h4 className="font-semibold text-mauve capitalize">{s.word}</h4>
-                <p className="mt-2 text-sm text-taupe/90">{s.meaning}</p>
+                <h4 className="font-semibold text-lavender-muted capitalize">{s.word}</h4>
+                <p className="mt-2 text-sm text-ink/70">{s.meaning}</p>
               </Card>
             ))}
           </div>

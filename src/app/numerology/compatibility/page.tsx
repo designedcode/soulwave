@@ -28,7 +28,7 @@ export default function NumerologyCompatibilityPage() {
 
       <div className="grid gap-6 sm:grid-cols-2">
         <Card>
-          <h3 className="text-sm font-semibold text-mauve mb-4">Person 1</h3>
+          <h3 className="text-sm font-semibold text-lavender-muted mb-4">Person 1</h3>
           <BirthDatePicker month={m1} day={d1} year={y1} onMonthChange={setM1} onDayChange={setD1} onYearChange={setY1} label="" />
         </Card>
         <Card>
@@ -45,17 +45,17 @@ export default function NumerologyCompatibilityPage() {
         <Card className="mt-8 text-center">
           <div className="flex items-center justify-center gap-6 mb-6">
             <div>
-              <p className="text-4xl font-bold text-mauve">{result.n1}</p>
-              <p className="text-xs text-taupe/80 mt-1">{LIFE_PATH_MEANINGS[result.n1]?.title}</p>
+              <p className="text-4xl font-bold text-lavender-muted">{result.n1}</p>
+              <p className="text-xs text-ink/65 mt-1">{LIFE_PATH_MEANINGS[result.n1]?.title}</p>
             </div>
             <span className="text-2xl text-pink-400">♥</span>
             <div>
-              <p className="text-4xl font-bold text-mauve">{result.n2}</p>
-              <p className="text-xs text-taupe/80 mt-1">{LIFE_PATH_MEANINGS[result.n2]?.title}</p>
+              <p className="text-4xl font-bold text-lavender-muted">{result.n2}</p>
+              <p className="text-xs text-ink/65 mt-1">{LIFE_PATH_MEANINGS[result.n2]?.title}</p>
             </div>
           </div>
           <p className="text-3xl font-bold gradient-text">{result.compat.score}%</p>
-          <p className="mt-4 text-taupe leading-relaxed">{result.compat.description}</p>
+          <p className="mt-4 text-ink-muted leading-relaxed">{result.compat.description}</p>
         </Card>
       )}
     </div>

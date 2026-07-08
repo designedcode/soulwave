@@ -20,11 +20,11 @@ export function BirthDatePicker({
   onMonthChange, onDayChange, onYearChange,
   label = "Date of birth",
 }: BirthDatePickerProps) {
-  const selectClass = "input-brand w-full px-3 py-3 text-sm";
+  const selectClass = "input-zodiac w-full text-sm";
 
   return (
     <div>
-      {label && <label className="mb-2 block text-sm font-medium text-mauve">{label}</label>}
+      {label && <label className="mb-2 block text-sm font-medium text-ink/80">{label}</label>}
       <div className="grid grid-cols-3 gap-3">
         <select value={month} onChange={(e) => onMonthChange(parseInt(e.target.value))} className={selectClass}>
           {MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}

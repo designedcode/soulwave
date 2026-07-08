@@ -12,6 +12,8 @@ import {
   drawCards, SPREAD_INFO, TAROT_TOPICS, SPREAD_SLUGS, type TarotSpread,
 } from "@/lib/data/tarot";
 import { generateTarotReading } from "@/lib/readings";
+import { saveReading } from "@/lib/reading-history";
+import { ReadingHistoryPanel } from "@/components/ReadingHistoryPanel";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface TarotReadingProps {
@@ -59,13 +61,17 @@ export function TarotReading({ initialSpread = "yes-no", hubMode = false }: Taro
         isReversed: card.isReversed,
       }));
       setCards(result);
-      setReading(
-        generateTarotReading(
-          result.map((c) => ({ card: c, position: c.position })),
-          question,
-          spread
-        )
+      const readingText = generateTarotReading(
+        result.map((c) => ({ card: c, position: c.position })),
+        question,
+        spread
       );
+      setReading(readingText);
+      saveReading({
+        type: "Tarot",
+        title: `${spreadInfo.title}${question ? `: ${question.slice(0, 40)}` : ""}`,
+        summary: result.map((c) => c.name).join(", "),
+      });
       setDrawing(false);
       setDrawn(true);
     }, 1500);
@@ -86,10 +92,10 @@ export function TarotReading({ initialSpread = "yes-no", hubMode = false }: Taro
             <Link
               key={key}
               href={`/tarot/${SPREAD_SLUGS[key]}`}
-              className="rounded-xl border border-sandstone/50 bg-white p-4 text-left transition hover:border-mauve/40 card-glow"
+              className="rounded-xl border border-ink/15 bg-white p-4 text-left transition hover:border-ink/40 card-glow"
             >
               <p className="text-sm font-semibold">{SPREAD_INFO[key].title}</p>
-              <p className="mt-1 text-xs text-taupe/80">{SPREAD_INFO[key].description}</p>
+              <p className="mt-1 text-xs text-ink/65">{SPREAD_INFO[key].description}</p>
             </Link>
           ))}
         </div>
@@ -101,8 +107,8 @@ export function TarotReading({ initialSpread = "yes-no", hubMode = false }: Taro
               href={`/tarot/${SPREAD_SLUGS[key]}`}
               className={`rounded-full px-4 py-2 text-sm transition ${
                 spread === key
-                  ? "bg-eucalyptus text-white"
-                  : "border border-sandstone/50 text-taupe/90 hover:border-mauve/30"
+                  ? "bg-primary text-white"
+                  : "border border-ink/15 text-ink/70 hover:border-ink/30"
               }`}
             >
               {SPREAD_INFO[key].title}
@@ -115,7 +121,7 @@ export function TarotReading({ initialSpread = "yes-no", hubMode = false }: Taro
         <>
           {topics.length > 0 && (
             <Card className="mb-6">
-              <label className="mb-3 block text-sm font-medium text-taupe">Choose a topic</label>
+              <label className="mb-3 block text-sm font-medium text-ink-muted">Choose a topic</label>
               <div className="flex flex-wrap gap-2">
                 {topics.map((t) => (
                   <button
@@ -123,8 +129,8 @@ export function TarotReading({ initialSpread = "yes-no", hubMode = false }: Taro
                     onClick={() => setTopic(t)}
                     className={`rounded-full px-3 py-1.5 text-xs transition ${
                       topic === t
-                        ? "bg-eucalyptus text-white"
-                        : "border border-sandstone/50 hover:border-mauve/40"
+                        ? "bg-primary text-white"
+                        : "border border-ink/15 hover:border-ink/40"
                     }`}
                   >
                     {t}
@@ -137,14 +143,14 @@ export function TarotReading({ initialSpread = "yes-no", hubMode = false }: Taro
                   onChange={(e) => setCustomQuestion(e.target.value)}
                   placeholder="Type your question..."
                   rows={2}
-                  className="mt-4 w-full rounded-xl border border-sandstone/50 bg-rose-quartz/40 px-4 py-3 text-sm text-taupe placeholder:text-taupe/60 focus:border-mauve focus:outline-none"
+                  className="mt-4 w-full rounded-xl border border-ink/15 bg-cream/40 px-4 py-3 text-sm text-ink-muted placeholder:text-ink-muted/60 focus:border-ink focus:outline-none"
                 />
               )}
             </Card>
           )}
 
           {spread === "daily" && (
-            <p className="mb-6 text-center text-sm text-taupe/80 italic">
+            <p className="mb-6 text-center text-sm text-ink/65 italic">
               Take a breath and hold your intention in mind…
             </p>
           )}
@@ -152,7 +158,7 @@ export function TarotReading({ initialSpread = "yes-no", hubMode = false }: Taro
           <Card>
             {!shuffled ? (
               <div className="text-center">
-                <p className="mb-4 text-sm text-taupe/90">Take a breath and hold your intention in mind…</p>
+                <p className="mb-4 text-sm text-ink/70">Take a breath and hold your intention in mind…</p>
                 <Button onClick={handleShuffle}>Shuffle the deck</Button>
               </div>
             ) : (
@@ -173,14 +179,14 @@ export function TarotReading({ initialSpread = "yes-no", hubMode = false }: Taro
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-8 space-y-6">
               <div className={`grid gap-4 ${cards.length === 1 ? "grid-cols-1 max-w-xs mx-auto" : "grid-cols-1 sm:grid-cols-3"}`}>
                 {cards.map((card, i) => (
-                  <div key={i} className={`rounded-xl border border-mauve/40 bg-gradient-to-br from-lavender/40 to-white p-6 text-center card-soft ${card.isReversed ? "rotate-180" : ""}`}>
+                  <div key={i} className={`rounded-xl border border-ink/40 bg-gradient-to-br from-primary/40 to-white p-6 text-center card-soft ${card.isReversed ? "rotate-180" : ""}`}>
                     <div className={card.isReversed ? "rotate-180" : ""}>
-                      <p className="text-xs font-medium text-mauve uppercase tracking-wider">{card.position}</p>
-                      <p className="mt-2 text-lg font-bold font-display">{card.name}</p>
+                      <p className="text-xs font-medium text-lavender-muted uppercase tracking-wider">{card.position}</p>
+                      <p className="mt-2 text-lg font-bold font-serif">{card.name}</p>
                       {card.isReversed && <p className="mt-1 text-xs text-pink-400">Reversed</p>}
-                      <p className="mt-3 text-sm text-taupe/90">{card.meaning}</p>
+                      <p className="mt-3 text-sm text-ink/70">{card.meaning}</p>
                       {spread === "yes-no" && (
-                        <p className="mt-4 text-2xl font-bold text-mauve uppercase">{card.yesNo}</p>
+                        <p className="mt-4 text-2xl font-bold text-lavender-muted uppercase">{card.yesNo}</p>
                       )}
                     </div>
                   </div>
@@ -189,7 +195,7 @@ export function TarotReading({ initialSpread = "yes-no", hubMode = false }: Taro
               {reading && (
                 <Card>
                   <h3 className="text-lg font-semibold mb-4">Your Reading</h3>
-                  <div className="text-sm text-taupe whitespace-pre-line leading-relaxed">
+                  <div className="text-sm text-ink-muted whitespace-pre-line leading-relaxed">
                     {reading.replace(/\*\*/g, "")}
                   </div>
                 </Card>
@@ -198,6 +204,8 @@ export function TarotReading({ initialSpread = "yes-no", hubMode = false }: Taro
           )}
         </>
       )}
+
+      {!hubMode && <ReadingHistoryPanel />}
 
       <div className="mt-12"><PsychicCTA /></div>
     </div>

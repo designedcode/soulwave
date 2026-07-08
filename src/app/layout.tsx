@@ -1,43 +1,38 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Montserrat, Allura } from "next/font/google";
+import { DM_Sans, DM_Serif_Display } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { CookieBanner } from "@/components/CookieBanner";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const dmSans = DM_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-cormorant",
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
-
-const allura = Allura({
+const dmSerif = DM_Serif_Display({
   subsets: ["latin"],
   weight: ["400"],
-  variable: "--font-allura",
+  variable: "--font-dm-serif",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Soul Wave India — Tarot, Healing & Spiritual Guidance",
+  title: "Soul Wave India — Tarot, Horoscope & Spiritual Guidance",
   description:
-    "A high-end wellness sanctuary where therapy, intuition, tarot, and healing coexist beautifully. Free readings — no sign-up required.",
+    "Free tarot readings, daily horoscopes, numerology and spiritual guidance. A calm space for reflection — no sign-up required.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${montserrat.variable} ${allura.variable}`}>
-      <body className="sanctuary-bg min-h-screen antialiased font-[family-name:var(--font-body)]">
+    <html lang="en" className={`${dmSans.variable} ${dmSerif.variable}`}>
+      <body className="ambient-bg min-h-screen antialiased font-sans text-ink">
         <Header />
         <main>{children}</main>
         <Footer />
+        <CookieBanner />
       </body>
     </html>
   );
